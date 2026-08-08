@@ -1,5 +1,5 @@
-const CACHE = "ingilizce-v1";
-const APP_VERSION = "1.0.0";
+const CACHE = "ingilizce-v2";
+const APP_VERSION = "1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
