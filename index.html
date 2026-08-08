@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d3557">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="İngilizce Kelime">
+  <title>İngilizce Kelime A1–C1</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Registration / landing screen -->
+  <main id="screen-register" class="screen active">
+    <header class="hero">
+      <!-- Union Jack: the language being learned, as in the sister apps. -->
+      <svg class="flag" viewBox="0 0 60 40" role="img" aria-label="İngilizce">
+        <rect width="60" height="40" fill="#012169"/>
+        <path d="M0,0 60,40 M60,0 0,40" stroke="#fff" stroke-width="8"/>
+        <path d="M0,0 60,40 M60,0 0,40" stroke="#C8102E" stroke-width="4"/>
+        <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="13"/>
+        <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="8"/>
+      </svg>
+      <h1 tabindex="-1" data-focus>İngilizce Kelime</h1>
+      <p class="subtitle" id="reg-title">Hoş geldiniz!</p>
+    </header>
+
+    <section class="register-form">
+      <button class="btn btn-ghost" id="btn-show-users" style="display:none">👥 Kayıtlı kullanıcılar</button>
+      <div class="user-list gone" id="user-list"></div>
+
+      <label class="reg-label" for="reg-name">Adınız</label>
+      <input id="reg-name" class="reg-input" type="text" autocomplete="off"
+             autocapitalize="words" maxlength="24" placeholder="örn. Ayşe" />
+
+      <p class="reg-label">Nasıl çalışmak istersiniz?</p>
+      <div class="level-choices" id="level-choices"></div>
+
+      <button class="btn btn-primary btn-register" id="btn-register" disabled>Öğrenmeye başla</button>
+      <button class="btn btn-ghost" id="btn-skip-test" style="display:none">Testi atla — dengeli başla</button>
+      <button class="btn btn-ghost" id="btn-register-cancel" style="display:none">Vazgeç</button>
+    </section>
+
+    <p class="word-count reg-version" id="reg-version"></p>
+  </main>
+
+  <!-- Home screen -->
+  <main id="screen-home" class="screen">
+    <header class="home-topbar">
+      <div class="profile-chip">
+        <span class="profile-avatar">👤</span>
+        <span class="profile-text">
+          <span class="profile-name" id="profile-name"></span>
+          <span class="profile-level" id="profile-level"></span>
+        </span>
+      </div>
+      <button class="btn-change" id="btn-change-profile">Değiştir</button>
+    </header>
+
+    <div class="home-title"><h1 tabindex="-1" data-focus>İngilizce Kelime</h1><p class="subtitle">Her turda 10 soru</p></div>
+    <p class="mix-line gone" id="mix-line"></p>
+
+    <section class="mode-buttons">
+      <button class="btn btn-primary" data-mode="en-tr">
+        <span class="btn-title">English → Türkçe</span>
+        <span class="btn-sub">İngilizce kelimeyi tanıyın</span>
+      </button>
+      <button class="btn btn-primary" data-mode="tr-en">
+        <span class="btn-title">Türkçe → English</span>
+        <span class="btn-sub">İngilizce karşılığını hatırlayın</span>
+      </button>
+      <button class="btn btn-primary" data-mode="mixed">
+        <span class="btn-title">Karışık tur</span>
+        <span class="btn-sub">İki yön karışık</span>
+      </button>
+      <button class="btn btn-primary" data-mode="en-en">
+        <span class="btn-title">English → English</span>
+        <span class="btn-sub">İngilizce tanımı okuyup kelimeyi seçin</span>
+      </button>
+      <button class="btn btn-primary btn-mistakes" id="btn-mistakes" data-mode="mistakes">
+        <span class="btn-title">🎯 Hataları çalış</span>
+        <span class="btn-sub" id="mistakes-sub"></span>
+      </button>
+    </section>
+
+    <section class="home-best" id="home-best"></section>
+
+    <button class="btn btn-ghost" id="btn-scores">📊 İlerleme</button>
+    <button class="btn btn-ghost" id="btn-options">⚙️ Seçenekler</button>
+
+    <section class="studio-credit">
+      <svg class="studio-logo" viewBox="0 0 974 390" role="img" aria-label="RockStonePebble Studios logo">
+        <ellipse cx="228" cy="192" rx="228" ry="184" fill="#242424"/>
+        <ellipse cx="592" cy="222" rx="163" ry="138" fill="#9b9b9b"/>
+        <ellipse cx="822" cy="268" rx="102" ry="88" fill="#c2a879"/>
+      </svg>
+      <p class="studio-name">RockStonePebble Studios</p>
+    </section>
+
+    <p class="word-count" id="word-count"></p>
+  </main>
+
+  <!-- Quiz screen -->
+  <main id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <button class="quit" id="btn-quit" aria-label="Turdan çık">✕</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text"><span id="q-number"></span><span id="q-score"></span></div>
+      </div>
+    </header>
+
+    <section class="question-card">
+      <p class="direction-label" id="direction-label" tabindex="-1" data-focus></p>
+      <h2 class="prompt-word" id="prompt-word"></h2>
+      <button class="btn-speak gone" id="btn-speak" aria-label="İngilizce kelimeyi seslendir">🔊</button>
+    </section>
+
+    <section class="options" id="options"></section>
+
+    <button class="btn btn-dunno" id="btn-dunno">🤷 Bilmiyorum</button>
+    <button class="btn btn-reveal gone" id="btn-reveal">📖 Tüm anlamları göster</button>
+    <button class="btn btn-sentence gone" id="btn-sentence">💬 Cümle içinde kullan</button>
+    <div class="sentence-box gone" id="sentence-box"></div>
+    <p class="add-hint gone" id="add-hint">Bir kelimeyi çalışma listenize eklemek için yanındaki ＋ işaretine dokunun.</p>
+
+    <button class="btn btn-primary btn-next hidden" id="btn-next">Sonraki</button>
+  </main>
+
+  <!-- Result screen -->
+  <main id="screen-result" class="screen">
+    <section class="result-card">
+      <p class="result-emoji" id="result-emoji"></p>
+      <h2 id="result-title" tabindex="-1" data-focus></h2>
+      <p class="result-score"><span id="result-score"></span><span class="result-total" id="result-total">/10</span></p>
+      <p class="result-detail" id="result-detail"></p>
+    </section>
+
+    <section class="adapt-explain gone" id="adapt-explain">
+      <p class="adapt-title">📈 Seviyeniz nasıl ayarlanıyor</p>
+      <div id="adapt-explain-body"></div>
+    </section>
+
+    <section class="review" id="review"></section>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-again">Tekrar oyna</button>
+      <button class="btn btn-ghost" id="btn-result-scores">📊 İlerleme</button>
+      <button class="btn btn-ghost" id="btn-result-home">Ana sayfa</button>
+    </div>
+  </main>
+
+  <!-- Best scores screen -->
+  <main id="screen-scores" class="screen">
+    <header class="scores-header">
+      <button class="quit" id="btn-scores-back" aria-label="Geri">←</button>
+      <h2 tabindex="-1" data-focus>📊 İlerleme</h2>
+    </header>
+    <section id="progress-chart"></section>
+    <p class="progress-stats" id="progress-stats"></p>
+    <div class="scores-actions">
+      <button class="btn btn-ghost btn-danger" id="btn-clear-mistakes">Kayıtlı hataları sil</button>
+      <button class="btn btn-ghost btn-danger" id="btn-clear-scores">İlerleme geçmişini sil</button>
+    </div>
+  </main>
+
+  <!-- Options screen -->
+  <main id="screen-options" class="screen">
+    <header class="scores-header">
+      <button class="quit" id="btn-options-back" aria-label="Geri">←</button>
+      <h2 tabindex="-1" data-focus>⚙️ Seçenekler</h2>
+    </header>
+
+    <a class="opt-coffee" id="btn-coffee" target="_blank" rel="noopener">☕ Geliştiriciye bir kahve ısmarla</a>
+
+    <label class="opt-row">
+      <span class="opt-row-text">
+        <span class="opt-row-title">Benzer yazılan kelimeleri gizle</span>
+        <span class="opt-row-desc">Türkçesiyle neredeyse aynı yazılan İngilizce kelimeleri atla — örn. <em>museum</em>, <em>doctor</em>, <em>station</em> (<span id="opt-cognate-count">0</span> kelime). İstediğiniz zaman geri açabilirsiniz; hiçbir şey silinmez.</span>
+      </span>
+      <input type="checkbox" id="opt-hide-cognates" class="opt-switch" aria-label="Benzer yazılan kelimeleri gizle">
+    </label>
+
+    <button class="btn btn-ghost" id="btn-export">💾 İlerlemeyi yedekle</button>
+    <label class="btn btn-ghost btn-import">
+      📥 Yedeği geri yükle
+      <input type="file" id="input-import" accept="application/json,.json" class="gone">
+    </label>
+  </main>
+
+  <!-- Screen-reader announcements (answer feedback, question changes) -->
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+  <!-- Shown once if the browser refuses to store anything (private mode etc.) -->
+  <p id="storage-warn" class="storage-warn gone">⚠️ Bu tarayıcı depolamayı engelliyor — oynayabilirsiniz ama ilerlemeniz kaydedilmez.</p>
+  <!-- Undo / update snackbar -->
+  <div class="snackbar gone" id="snackbar" role="status">
+    <span id="snackbar-msg"></span>
+    <button type="button" id="snackbar-action" class="gone">Geri al</button>
+  </div>
+
+  <!-- Version-keyed so the service worker can serve it cache-first: the word
+       list never re-downloads until the version actually changes. -->
+  <script src="data.js?v=1.0.0"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    }
+  </script>
+</body>
+</html>
